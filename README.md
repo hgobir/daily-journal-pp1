@@ -21,3 +21,12 @@ Create a markdown journal system that:
 Skills: file organization, markdown formatting, command-line tools, argparse, pathlib, datetime handling, and building daily-use tools
 
 https://dailypythonprojects.substack.com/p/ai-powered-daily-journal-day-1-markdown?publication_id=2286155&post_id=197370213&isFreemail=true&r=8digzv&triedRedirect=true
+
+
+### To Run
+
+run `python3 journal.py <command>`
+
+### Progress
+
+need to store entry_data in array to use in list command

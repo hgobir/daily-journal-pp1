@@ -5,6 +5,7 @@ from datetime import datetime
 import random
 
 
+entry_arr = []
 
 REFLECTION_PROMPTS = [
     "What's one small thing that brought you joy today?",
@@ -60,7 +61,6 @@ Start writing (type 'done' on a new line to finish):
 """
 
 
-
 NEW_JOURNAL_ENTRY = """
 # {}, {} {}, {}
 
@@ -73,6 +73,20 @@ NEW_JOURNAL_ENTRY = """
 ---
 """
 
+
+LIST_JOURNAL_ENTRIES_TEMPLATE = """
+=====================================================
+JOURNAL ENTRIES
+=====================================================
+
+Total entries: {}
+
+Recent entries:
+    {}
+
+Showing 7 most recent entries. Use 'journal.py --all' to see all entries.
+
+"""
 
 parser = argparse.ArgumentParser(description='Daily Journal')
 
@@ -98,7 +112,7 @@ if args.command == 'new':
     print("about to create new entry")
 
 
-    journal_dir = pathlib.Path('src/hamza/journal')
+    journal_dir = pathlib.Path('/Users/Hamza/Repositories/daily-journal-pp1/src/hamza/journal')
     journal_dir.mkdir(exist_ok=True)
 
     now  =datetime.now()
@@ -151,6 +165,7 @@ if args.command == 'new':
 
     print(time_str)
 
+    
     entry_data = {
         'date': date_str,
         'date_name': day_name,
@@ -161,6 +176,11 @@ if args.command == 'new':
         'word_count': content_arr_len,
         'char_count': c_count
     }
+
+
+    entry_arr.append(entry_data)
+
+
 
 
 
@@ -190,7 +210,12 @@ if args.command == 'new':
 
 
 elif args.command == 'list':
+
+
     print(f"testing list")
+
+    print("about to list all journal entries")
+
 elif args.command == 'search':
     print(f"testing search")
 elif args.command == 'open':
